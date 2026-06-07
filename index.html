@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahmed Saad | Portfolio</title>
+    <style>
+        /* --- CSS VARIABLES (Theme Management) --- */
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #7dd3fc;
+            --border: #334155;
+        }
+
+        [data-theme="light"] {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --accent: #0284c7;
+            --accent-hover: #0369a1;
+            --border: #e2e8f0;
+        }
+
+        /* --- BASE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: var(--accent-hover);
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- HEADER & NAV --- */
+        header {
+            position: sticky;
+            top: 0;
+            background-color: var(--bg-color);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+            backdrop-filter: blur(8px);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+            list-style: none;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 6px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .theme-toggle:hover {
+            background-color: var(--card-bg);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding: 80px 0 50px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .hero .subtitle {
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .hero .tagline {
+            max-width: 650px;
+            margin: 0 auto 25px auto;
+            color: var(--text-muted);
+        }
+
+        .contact-badges {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+        }
+
+        /* --- SECTIONS GLOBAL --- */
+        section {
+            padding: 60px 0 20px 0;
+        }
+
+        section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            border-left: 4px solid var(--accent);
+            padding-left: 15px;
+        }
+
+        /* --- SKILLS GRID --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .skill-card h3 {
+            color: var(--accent);
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+        }
+
+        /* --- EXPERIENCE (TIMELINE) --- */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .timeline-item {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 25px;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+            gap: 10px;
+        }
+
+        .role-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .company-name {
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .duration {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .timeline-item ul {
+            padding-left: 20px;
+            color: var(--text-muted);
+        }
+
+        .timeline-item li {
+            margin-bottom: 8px;
+        }
+
+        .sponsor-tag {
+            display: inline-block;
+            background-color: var(--bg-color);
+            font-size: 0.8rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin: 4px 4px 0 0;
+            border: 1px solid var(--border);
+        }
+
+        /* --- AWARDS & EDUCATION --- */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+            .nav-links {
+                gap: 15px;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+        }
+
+        .award-card, .edu-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .award-title, .edu-title {
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .award-meta, .edu-meta {
+            font-size: 0.85rem;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .award-desc, .edu-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Ahmed Saad</div>
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#achievements">Achievements</a></li>
+                    <button class="theme-toggle" id="themeBtn">☀️ Light Mode</button>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <section class="hero" id="about">
+            <h1>Ahmed Saad Shawky Zaghloul</h1>
+            <div class="subtitle">Engineering Student @ E-JUST | Student Marketeer Candidate</div>
+            <p class="tagline">
+                Motivated first-year Engineering student at E-JUST driving innovation through creativity, web design expertise, and event coordination. Proven track record leading a pioneering web platform and organizing large-scale tech events.
+            </p>
+            <div class="contact-badges">
+                <span class="badge">📍 Alexandria, Egypt</span>
+                <span class="badge">📱 01099135479</span>
+                <span class="badge">✉️ <a href="mailto:ahmed.120250286@ejust.edu.eg">ahmed.120250286@ejust.edu.eg</a></span>
+                <span class="badge">✉️ <a href="mailto:shoykk420@gmail.com">ahmedsaad128129@gmail.com</a></span>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2>Core Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Web & Front-End</h3>
+                    <ul class="skill-list">
+                        <li>HTML & CSS</li>
+                        <li>JavaScript</li>
+                        <li>Responsive Design</li>
+                        <li>Landing Page Design</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3>Design & Creativity</h3>
+                    <ul class="skill-list">
+                        <li>Figma UI/UX</li>
+                        <li>Visual Design</li>
+                        <li>Creative Thinking</li>
+                        <li>Attention to Detail</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3>Hardware & Soft Skills</h3>
+                    <ul class="skill-list">
+                        <li>Arduino IDE</li>
+                        <li>Public Speaking</li>
+                        <li>Event Management</li>
+                        <li>Strategic Networking</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience">
+            <h2>Experience</h2>
+            <div class="timeline">
+                
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div>
+                            <div class="role-title">Software Team Lead & Developer</div>
+                            <div class="company-name">WALLSTREET Team</div>
+                        </div>
+                        <span class="duration">2024 - 2025</span>
+                    </div>
+                    <ul>
+                        <li>Led the development of a first-of-its-kind web platform in the Middle East, introducing a novel operational market model.</li>
+                        <li>Architected the interface layouts using modern web technologies, ensuring high performance and fluid responsive design.</li>
+                        <li>Collaborated with cross-functional teams to solve technical infrastructure bugs, workflows, and continuous feature updates.</li>
+                        <li>Represented the team globally in Saudi Arabia following the successful commercial validation of the project.</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div>
+                            <div class="role-title">Volunteer Organizer</div>
+                            <div class="company-name">Afro-Asian Forum for Innovation and Technology</div>
+                            <div style="margin-top: 5px;">
+                                <span class="sponsor-tag">Ministry of Higher Ed.</span>
+                                <span class="sponsor-tag">Future Technology</span>
+                                <span class="sponsor-tag">Techno Space</span>
+                            </div>
+                        </div>
+                        <span class="duration">Multiple Editions</span>
+                    </div>
+                    <ul>
+                        <li>Contributed to end-to-end logistics coordination and systematic execution of cross-regional innovation competitions.</li>
+                        <li>Managed strict administrative scheduling timelines to support streamlined multi-stage forum components.</li>
+                        <li>Liaised directly with executive platform partners, institutional sponsors, and corporate tech figures.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <div class="two-column" id="achievements">
+            
+            <section>
+                <h2>Honors & Awards</h2>
+                <div class="award-card">
+                    <div class="award-title">1st Place - Innovation & Tech Championship</div>
+                    <div class="award-meta">Feb 2024 | Cairo, Egypt</div>
+                    <div class="award-desc">Recognized for delivering the Best Software Project among competing regional student engineering developers.</div>
+                </div>
+                <div class="award-card">
+                    <div class="award-title">1st Place - Entrepreneurship Competition</div>
+                    <div class="award-meta">Oct 2024 | Saudi Arabia</div>
+                    <div class="award-desc">Awarded top placement for structural business viability, innovation metrics, and architecture model scalability.</div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Education & Languages</h2>
+                <div class="edu-card">
+                    <div class="edu-title">Bachelor of Engineering</div>
+                    <div class="edu-meta">2025 - Present</div>
+                    <div class="edu-desc">
+                        <strong>Egyptian-Japanese University of Science and Technology (E-JUST)</strong><br>
+                        Current Academic Progress: Year 1 Degree Standing — 85.78%
+                    </div>
+                </div>
+                <div class="edu-card">
+                    <div class="edu-title">Languages</div>
+                    <div class="edu-desc">
+                        • Arabic (Native Speaker)<br>
+                        • English (Intermediate Proficiency - B1)
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+    </div>
+
+    <script>
+        const themeBtn = document.getElementById('themeBtn');
+        
+        themeBtn.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            
+            if (currentTheme === 'light') {
+                document.documentElement.removeAttribute('data-theme');
+                themeBtn.textContent = '☀️ Light Mode';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'light');
+                themeBtn.textContent = '🌙 Dark Mode';
+            }
+        });
+    </script>
+</body>
+</html>
